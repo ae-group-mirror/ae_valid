@@ -21,7 +21,7 @@ from string import ascii_letters, digits
 from typing import List, Optional, Tuple
 
 
-__version__ = '0.0.1'
+__version__ = '0.1.1'
 
 
 def correct_email(email: str, changed: bool = False, removed: Optional[List[str]] = None) -> Tuple[str, bool]:
