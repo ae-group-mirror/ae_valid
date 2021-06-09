@@ -2,47 +2,41 @@
 data validation helper functions
 ================================
 
-This module is pure Python and has no dependencies.
+this module is pure Python and has no dependencies.
 
-The two slightly bigger helper functions provided by
-this namespace portion are :func:`correct_email`
-and :func:`correct_phone`, which are useful for to
-check if a string contains a valid email address
-or phone number.
+the two slightly bigger helper functions provided by this namespace portion are :func:`correct_email` and
+:func:`correct_phone`, which are useful to check if a string contains a valid email address or phone number.
 
-They also allow you to automatically correct an
-email address or a phone number to a valid format.
-More sophisticated helpers for the validation
-of email addresses, phone numbers and post
-addresses are available in the :mod:`ae.validation`
-namespace portion.
+they also allow you to automatically correct an email address or a phone number to a valid format. more sophisticated
+helpers for the validation of email addresses, phone numbers and post addresses are available in the
+:mod:`ae.validation` namespace portion.
 """
 from string import ascii_letters, digits
 from typing import List, Optional, Tuple
 
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 
 
 def correct_email(email: str, changed: bool = False, removed: Optional[List[str]] = None) -> Tuple[str, bool]:
-    """ check and correct email address from a user input (removing all comments)
+    """ check and correct email address from a user input (removing all comments).
 
-    Special conversions that are not returned as changed/corrected are: the domain part of an email will be corrected
+    special conversions that are not returned as changed/corrected are: the domain part of an email will be corrected
     to lowercase characters, additionally emails with all letters in uppercase will be converted into lowercase.
 
-    Regular expressions are not working for all edge cases (see the answer to this SO question:
+    regular expressions are not working for all edge cases (see the answer to this SO question:
     https://stackoverflow.com/questions/201323/using-a-regular-expression-to-validate-an-email-address) because RFC822
-    is very complex (even the reg expression recommended by RFC 5322 is not complete; there is also a
-    more readable form given in the informational RFC 3696). Additionally a regular expression
-    does not allow corrections. Therefore this function is using a procedural approach (using recommendations from
-    RFC 822 and https://en.wikipedia.org/wiki/Email_address).
+    is very complex (even the reg expression recommended by RFC 5322 is not complete; there is also a more readable form
+    given in the informational RFC 3696). additionally a regular expression does not allow corrections. therefore this
+    function is using a procedural approach (using recommendations from RFC 822 and
+    https://en.wikipedia.org/wiki/Email_address).
 
-    :param email:       email address
-    :param changed:     (optional) flag if email address got changed (before calling this function) - will be returned
-                        unchanged if email did not get corrected.
-    :param removed:     (optional) list declared by caller for to pass back all the removed characters including
-                        the index in the format "<index>:<removed_character(s)>".
-    :return:            tuple of (possibly corrected email address, flag if email got changed/corrected)
+    :param email:               email address to check and correct.
+    :param changed:             optional flag if email address got changed (before calling this function) - will be
+                                returned unchanged if email did not get corrected.
+    :param removed:             optional list declared by caller to pass back all the removed characters including the
+                                index in the format "<index>:<removed_character(s)>".
+    :return:                    tuple of (possibly corrected email address, flag if email got changed/corrected).
     """
     if not email:       # email could be None, also shortcut if email == ""
         return "", False
@@ -93,7 +87,7 @@ def correct_email(email: str, changed: bool = False, removed: Optional[List[str]
             in_local_part = False
             domain_beg_idx = idx + 1
         elif char in letters_or_digits:  # ch.isalnum():
-            pass  # uppercase and lowercase Latin letters A to Z and a to z (isalnum() includes also umlauts)
+            pass  # uppercase and lowercase latin letters A to Z and a to z (isalnum() includes also umlauts)
         elif ord(char) > 127 and in_local_part:
             pass    # international characters above U+007F
         elif char == '.' and in_local_part and not in_quoted_part and last_ch != '.' and idx and next_ch != '@':
@@ -129,15 +123,15 @@ def correct_email(email: str, changed: bool = False, removed: Optional[List[str]
 
 def correct_phone(phone: str, changed: bool = False, removed: Optional[List[str]] = None, keep_1st_hyphen: bool = False
                   ) -> Tuple[str, bool]:
-    """ check and correct phone number from a user input (removing all invalid characters including spaces)
+    """ check and correct phone number from a user input (removing all invalid characters including spaces).
 
-    :param phone:           phone number
-    :param changed:         (optional) flag if phone got changed (before calling this function) - will be returned
-                            unchanged if phone did not get corrected.
-    :param removed:         (optional) list declared by caller for to pass back all the removed characters including
-                            the index in the format "<index>:<removed_character(s)>".
-    :param keep_1st_hyphen: (optional, def=False) pass True for to keep at least the first occurring hyphen character.
-    :return:                tuple of (possibly corrected phone number, flag if phone got changed/corrected).
+    :param phone:               phone number to check and correct.
+    :param changed:             optional flag if phone got changed (before calling this function) - will be returned
+                                unchanged if phone did not get corrected.
+    :param removed:             optional list declared by caller to pass back all the removed characters including the
+                                index in the format "<index>:<removed_character(s)>".
+    :param keep_1st_hyphen:     pass True to keep at least the first occurring hyphen character.
+    :return:                    tuple of (possibly corrected phone number, flag if phone got changed/corrected).
     """
     if removed is None:
         removed = list()
