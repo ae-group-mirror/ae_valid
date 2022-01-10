@@ -15,7 +15,7 @@ from string import ascii_letters, digits
 from typing import List, Optional, Tuple
 
 
-__version__ = '0.2.2'
+__version__ = '0.3.2'
 
 
 def correct_email(email: str, changed: bool = False, removed: Optional[List[str]] = None) -> Tuple[str, bool]:
@@ -42,7 +42,7 @@ def correct_email(email: str, changed: bool = False, removed: Optional[List[str]
         return "", False
 
     if removed is None:
-        removed = list()
+        removed = []
 
     letters_or_digits = ascii_letters + digits
     in_local_part = True
@@ -134,7 +134,7 @@ def correct_phone(phone: str, changed: bool = False, removed: Optional[List[str]
     :return:                    tuple of (possibly corrected phone number, flag if phone got changed/corrected).
     """
     if removed is None:
-        removed = list()
+        removed = []
 
     corr_phone = ''
     got_hyphen = False
