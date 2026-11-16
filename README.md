@@ -1,12 +1,12 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae v0.3.104 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.namespace_root_tpls v0.3.31 -->
-# valid 0.3.4
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae v0.3.110 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.namespace_root_tpls v0.3.33 -->
+# valid 0.3.5
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_valid/develop?logo=python)](
     https://gitlab.com/ae-group/ae_valid)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_valid/release0.3.4?logo=python)](
-    https://gitlab.com/ae-group/ae_valid/-/tree/release0.3.4)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_valid/release0.3.5?logo=python)](
+    https://gitlab.com/ae-group/ae_valid/-/tree/release0.3.5)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_valid)](
     https://pypi.org/project/ae-valid/#history)
 
